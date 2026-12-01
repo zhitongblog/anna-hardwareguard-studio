@@ -51,8 +51,21 @@ body {
   font-size: 12px;
   cursor: pointer;
 }
-.btn:hover { border-color: var(--accent); }
+.btn:hover:not(:disabled) { border-color: var(--accent); }
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
 .btn.primary { background: #0284c7; border-color: #0284c7; color: #fff; font-weight: 600; }
+.btn.danger { background: #b91c1c; border-color: #dc2626; color: #fff; font-weight: 600; }
+.btn-icon {
+  background: transparent;
+  border: none;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 14px;
+}
+.btn-icon:hover { color: var(--text); }
 .layout {
   flex: 1;
   display: grid;
@@ -78,6 +91,7 @@ body {
   font-weight: 600;
   color: var(--muted);
   margin-bottom: 6px;
+  gap: 8px;
 }
 .muted { font-weight: 400; font-size: 11px; color: var(--muted); }
 .code-box {
@@ -103,16 +117,24 @@ body {
   border-radius: 8px;
   border: 1px solid var(--border);
   background: #0b1224;
+  gap: 12px;
 }
 .gate-card.pass { border-color: var(--green); background: rgba(34, 197, 94, 0.1); }
-.gate-card.conditional { border-color: var(--amber); background: rgba(245, 158, 11, 0.12); }
-.gate-card.reject { border-color: var(--red); background: rgba(239, 68, 68, 0.12); }
+.gate-card.conditional,
+.gate-card.conditional_waiver { border-color: var(--amber); background: rgba(245, 158, 11, 0.12); }
+.gate-card.reject,
+.gate-card.invalid_input { border-color: var(--red); background: rgba(239, 68, 68, 0.12); }
+.gate-card.stale { border-color: var(--muted); background: rgba(148, 163, 184, 0.1); }
 .gate-label { font-size: 10px; letter-spacing: 0.08em; color: var(--muted); }
-.gate-verdict { font-size: 24px; font-weight: 800; margin-top: 2px; }
+.gate-verdict { font-size: 22px; font-weight: 800; margin-top: 2px; }
+.gate-sub { font-size: 11px; color: var(--muted); margin-top: 3px; }
 .gate-card.pass .gate-verdict { color: var(--green); }
-.gate-card.conditional .gate-verdict { color: var(--amber); }
-.gate-card.reject .gate-verdict { color: var(--red); }
-.gate-metrics { display: flex; gap: 10px; font-size: 12px; flex-wrap: wrap; }
+.gate-card.conditional .gate-verdict,
+.gate-card.conditional_waiver .gate-verdict { color: var(--amber); }
+.gate-card.reject .gate-verdict,
+.gate-card.invalid_input .gate-verdict { color: var(--red); }
+.gate-card.stale .gate-verdict { color: var(--muted); }
+.gate-metrics { display: flex; gap: 8px; font-size: 12px; flex-wrap: wrap; justify-content: flex-end; }
 .metric-pill { background: #17233b; padding: 4px 8px; border-radius: 6px; border: 1px solid var(--border); }
 .risk-banner {
   margin-top: 8px;
@@ -123,7 +145,12 @@ body {
   color: #fde68a;
   font-size: 12px;
 }
-.hidden { display: none; }
+.risk-banner.error {
+  background: rgba(239, 68, 68, 0.15);
+  border-color: var(--red);
+  color: #fecaca;
+}
+.hidden { display: none !important; }
 .findings-list {
   flex: 1;
   min-height: 120px;
@@ -144,9 +171,15 @@ body {
   justify-content: space-between;
   gap: 8px;
 }
+.finding.static { cursor: default; }
 .finding.CRITICAL { border-left-color: var(--red); }
 .finding.HIGH { border-left-color: var(--amber); }
-.finding.accepted { opacity: 0.72; border-left-color: var(--accent); }
+.finding.accepted { opacity: 0.85; border-left-color: var(--amber); background: rgba(245, 158, 11, 0.06); }
+.waiver-meta {
+  margin-top: 4px;
+  font-size: 11px;
+  color: #fde68a;
+}
 .sev-tag {
   font-size: 10px;
   font-weight: 700;
@@ -169,4 +202,77 @@ body {
   line-height: 1.5;
   overflow: auto;
   white-space: pre-wrap;
+}
+
+/* Modal */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(2, 6, 23, 0.72);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  padding: 16px;
+}
+.modal-card {
+  width: 100%;
+  max-width: 480px;
+  background: #0f172a;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+}
+.modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+.modal-summary {
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: #091021;
+  border: 1px solid var(--border);
+  font-size: 12px;
+  line-height: 1.45;
+}
+.modal-fields {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.field-label { font-size: 11px; color: var(--muted); font-weight: 600; }
+.modal-input, .modal-textarea {
+  width: 100%;
+  background: #091021;
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 7px 9px;
+  font-size: 12px;
+  font-family: inherit;
+}
+.checkbox-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--text);
+  margin-top: 4px;
+  cursor: pointer;
+}
+.modal-error {
+  margin-top: 8px;
+  font-size: 12px;
+  color: #fecaca;
+}
+.modal-actions {
+  margin-top: 14px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
 }

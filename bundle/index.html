@@ -51,22 +51,55 @@
           <div>
             <div class="gate-label">IPD RELEASE GATE VERDICT</div>
             <div class="gate-verdict" id="gate-verdict">—</div>
+            <div class="gate-sub" id="gate-sub"></div>
           </div>
           <div class="gate-metrics" id="gate-metrics"></div>
         </div>
         <div id="risk-banner" class="risk-banner hidden"></div>
 
         <div class="panel-head" style="margin-top: 10px;">
-          <span>Deterministic Findings (Click to Toggle Risk-Accepted Ledger)</span>
+          <span>Deterministic Findings (Click to Record / Revoke Risk Waiver)</span>
           <span id="owner-summary" class="muted"></span>
         </div>
         <div id="findings-list" class="findings-list"></div>
 
         <div class="panel-head" style="margin-top: 10px;">
           <span>AI Engineering Remediation / Review Minutes</span>
+          <span id="output-meta" class="muted"></span>
         </div>
-        <pre id="output-box" class="output-box">Run an audit, toggle any risk-accepted waivers, or click ✨ AI ECO Plan to generate a structured engineering action plan.</pre>
+        <pre id="output-box" class="output-box">Run an audit, record any documented risk waivers, or click ✨ AI ECO Plan to generate a structured engineering action plan.</pre>
       </section>
     </main>
+
+    <!-- Waiver Confirmation & Justification Modal (HG-03) -->
+    <div id="waiver-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="waiver-modal-title">
+      <div class="modal-card">
+        <div class="modal-head">
+          <strong id="waiver-modal-title">Record Risk-Acceptance Waiver</strong>
+          <button id="waiver-close" class="btn-icon" aria-label="Close">✕</button>
+        </div>
+        <div id="waiver-finding-summary" class="modal-summary"></div>
+        <div id="waiver-policy-note" class="risk-banner" style="margin-top: 8px;">
+          ⚠ Waiving a Critical/High defect does <strong>NOT</strong> grant an unconditional PASS. The gate verdict becomes <strong>CONDITIONAL_WAIVER</strong> and this risk remains permanently visible in exported minutes.
+        </div>
+        <div id="waiver-form-fields" class="modal-fields">
+          <label class="field-label" for="waiver-approver">Approver Name &amp; Role (Required)</label>
+          <input id="waiver-approver" class="modal-input" type="text" placeholder="e.g., Alex Chen, Hardware Lead" />
+
+          <label class="field-label" for="waiver-justification">Engineering Justification &amp; Containment Plan (Required)</label>
+          <textarea id="waiver-justification" class="modal-textarea" rows="3" placeholder="Explain root-cause containment, bench validation, or factory rework step…"></textarea>
+
+          <label class="checkbox-row">
+            <input id="waiver-ack" type="checkbox" />
+            <span>I confirm this finding remains a tracked engineering risk (not an unconditional PASS).</span>
+          </label>
+        </div>
+        <div id="waiver-error" class="modal-error hidden"></div>
+        <div class="modal-actions">
+          <button id="waiver-cancel" class="btn">Cancel</button>
+          <button id="waiver-submit" class="btn primary">Confirm Risk Waiver</button>
+        </div>
+      </div>
+    </div>
   </body>
 </html>

@@ -1,8 +1,8 @@
 {
   "slug": "hardwareguard-bom-studio",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "name": "HardwareGuard BOM Studio",
-  "tagline": "Deterministic PCBA BOM auditing, cross-board voltage conflict checks, and AI-assisted IPD release gating.",
-  "description": "Catch costly PCBA manufacturing defects before SMT tape-out. HardwareGuard BOM Studio runs deterministic L0–L4 rules (value swaps, footprint mismatches like SMB vs SMA, capacitor derating margins < 1.25x, missing MPNs, EOL parts, and cross-board connector voltage conflicts) with conservative PASS/CONDITIONAL/REJECT IPD gating, cross-device Anna APS storage, and zero-key AI Engineering Remediation & ECO Brief generation inside Anna AI OS.",
+  "tagline": "Deterministic PCBA BOM auditing, cross-board voltage conflict checks, and conservative IPD release gating.",
+  "description": "Catch costly PCBA manufacturing defects before SMT tape-out. HardwareGuard BOM Studio runs deterministic L0–L4 rules (strict BOM CSV input validation, value swaps, footprint mismatches like SMB vs SMA, capacitor derating margins < 1.25x, IC over-voltage violations, missing MPNs, EOL parts, and cross-board connector voltage conflicts) with conservative PASS/CONDITIONAL/CONDITIONAL_WAIVER/REJECT IPD gating, documented risk-acceptance waivers, cross-device Anna APS storage, and zero-key AI Engineering Remediation & Sign-Off Draft generation inside Anna AI OS.",
   "category": "developer-tools"
 }
